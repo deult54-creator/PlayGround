@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#8bdcf7" />
+  <title>Happy Hoppers — Skyward Adventures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="world" aria-label="Happy Hoppers 3D game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Happy Hoppers home"><span class="brand-mark">✿</span><span>happy<span class="brand-light">hoppers</span></span></a>
+      <div class="top-right"><div class="weather-pill"><span class="sun-icon">☀</span> <span>Sunshine Valley</span></div><button class="icon-btn sound-toggle" aria-label="Toggle sound">♫</button><button class="icon-btn" id="open-settings" aria-label="Settings">⚙</button></div>
+    </header>
+
+    <section class="hud hidden" id="hud">
+      <div class="hud-left"><div class="stat-card"><span class="stat-icon star">✦</span><div><b id="star-count">0</b><small>STARS</small></div></div><div class="stat-card"><span class="stat-icon coin">●</span><div><b id="coin-count">0</b><small>COINS</small></div></div></div>
+      <div class="quest-pill"><span class="quest-check">✧</span><div><small>VALLEY QUEST</small><b id="quest-text">Find the sky stars</b></div><div class="quest-progress"><span id="quest-progress"></span></div></div>
+      <button class="pause-btn" id="pause-btn"><span>Ⅱ</span> <span class="pause-label">PAUSE</span></button>
+    </section>
+
+    <aside class="tutorial hidden" id="tutorial"><span class="tut-spark">✦</span><div><b>Ready, little hopper?</b><p>Find the floating stars, meet new friends, and see where the path takes you!</p></div><button id="dismiss-tutorial" aria-label="Dismiss tutorial">×</button></aside>
+    <div class="toast hidden" id="toast"></div>
+    <div class="mobile-controls hidden" id="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob" id="joy-knob"></div></div><button class="jump-button" id="jump-button"><span>↑</span><small>JUMP</small></button></div>
+
+    <main class="screen menu-screen" id="main-menu">
+      <div class="menu-copy"><div class="eyebrow"><span></span> YOUR NEXT LITTLE ADVENTURE <span></span></div><h1>HAPPY<br><em>HOPPERS</em></h1><p class="tagline">A little hop. A big, beautiful world.</p><div class="menu-actions"><button class="primary-btn" id="play-btn"><span>Let’s hop!</span><span class="btn-arrow">→</span></button><button class="text-btn" data-panel="worlds">Choose a world <span>⌄</span></button></div><div class="save-note"><span class="save-dot"></span> Your adventure saves as you play</div></div>
+      <div class="hero-bubble"><div class="bubble-orbit orbit-one"></div><div class="bubble-orbit orbit-two"></div><div class="hero-tag"><span class="tiny-spark">✦</span> MEET YOUR NEW BEST FRIEND</div><div class="character-preview" id="character-preview"><span class="preview-emoji">🐰</span><span class="preview-name" id="preview-name">PIP THE BUNNY</span></div><div class="bubble-caption">Small paws. <b>Big dreams.</b></div><button class="character-swap" id="open-characters">Swap character <span>↗</span></button></div>
+      <div class="bottom-bar"><div class="feature-chip"><span>🌼</span><b>5 magical worlds</b></div><div class="feature-chip"><span>✨</span><b>Secrets to uncover</b></div><div class="feature-chip"><span>🐸</span><b>Friends to meet</b></div><div class="how-to"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="how-label">to explore</span><span class="keycap space-key">SPACE</span><span class="how-label">to hop</span></div></div>
+    </main>
+
+    <section class="screen modal-screen hidden" id="panel-screen"><div class="panel-card"><button class="close-btn" id="close-panel" aria-label="Close">×</button><div id="panel-content"></div></div></section>
+    <section class="screen pause-screen hidden" id="pause-screen"><div class="pause-card"><div class="pause-flower">✿</div><div class="eyebrow">TAKE YOUR TIME</div><h2>Little breather?</h2><p>The clouds aren't going anywhere.</p><button class="primary-btn full-btn" id="resume-btn">Keep hopping <span class="btn-arrow">→</span></button><button class="text-btn" id="pause-worlds">Explore another world</button><button class="text-btn subtle-btn" id="home-btn">Back to home</button></div></section>
+    <footer class="footer-note">A sky full of wonder <span>·</span> Made for curious hearts</footer>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
